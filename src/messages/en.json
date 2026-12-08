@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "programs": "Programs",
+    "events": "Events",
+    "news": "News",
+    "leadership": "Leadership",
+    "resources": "Resources",
+    "join": "Join and contact",
+    "menu": "Menu",
+    "main": "Main",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "sample": "Sample",
+    "join": "Join AMSU",
+    "programs": "See programs",
+    "allEvents": "All events",
+    "allNews": "All news",
+    "photoToAdd": "Photo to be added",
+    "toBeAnnounced": "To be announced",
+    "linkSoon": "Link coming soon"
+  }
+}
