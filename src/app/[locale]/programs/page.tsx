@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Sample } from "@/components/ui/Sample";
 import { Star } from "@/components/ui/Star";
@@ -5,34 +6,31 @@ import { getPrograms } from "@/features/programs/repository";
 import { Link } from "@/i18n/navigation";
 import { initLocale, pageMeta, type Params } from "@/lib/page";
 
-export const metadata = pageMeta(
-  "Programs",
-  "Qur'an circles, study halaqas, tutorials, new student welcome, service and Ramadan activities.",
-  "/programs",
-);
+export async function generateMetadata({ params }: Params) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "programs" });
+  return pageMeta(t("metaTitle"), t("metaDescription"), "/programs");
+}
 
 export default async function Programs({ params }: Params) {
   await initLocale(params);
-  const programs = await getPrograms();
+  const [t, programs] = await Promise.all([getTranslations("programs"), getPrograms()]);
   return (
     <>
-      <PageHeader
-        title="Programs"
-        lead="Ways to learn, get help and take part during the academic year."
-      />
+      <PageHeader title={t("title")} lead={t("lead")} />
       <div className="wrap section">
         {programs.map((p) => (
           <section
             key={p.id}
             id={p.slug}
-            className="grid scroll-mt-24 gap-4 border-t-2 border-green-700 py-10 md:grid-cols-[1fr_1.4fr] md:gap-16"
+            className="grid scroll-mt-24 gap-4 border-t-2 border-brand py-10 md:grid-cols-[1fr_1.4fr] md:gap-16"
           >
             <div>
               <h2 className="flex items-start gap-3 text-3xl">
                 <Star className="mt-1.5 size-5" />
                 {p.title}
               </h2>
-              <p className="mt-3 flex items-center gap-3 text-gold-700">
+              <p className="mt-3 flex items-center gap-3 text-gold-text">
                 {p.rhythm}
                 <Sample show={p.isPlaceholder} />
               </p>
@@ -43,10 +41,10 @@ export default async function Programs({ params }: Params) {
             </div>
           </section>
         ))}
-        <p className="border-t-2 border-green-700 pt-10 text-xl">
-          Want to take part?{" "}
-          <Link href="/join" className="text-link">
-            See how to join
+        <p className="border-t-2 border-brand pt-10 text-xl">
+          {t("ctaPrompt")}{" "}
+          <Link href="/contact" className="text-link">
+            {t("ctaLink")}
           </Link>
         </p>
       </div>

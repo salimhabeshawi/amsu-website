@@ -20,13 +20,13 @@ export function EventList({
     );
   }
   return (
-    <ul className="border-t-2 border-green-700">
+    <ul className="border-t-2 border-brand">
       {events.map((e) => (
         <li
           key={e.id}
-          className="group relative grid grid-cols-[4.5rem_minmax(0,1fr)] gap-5 border-b border-green-100 py-6 sm:grid-cols-[6rem_minmax(0,1fr)]"
+          className="group relative grid grid-cols-[4.5rem_minmax(0,1fr)] gap-5 border-b border-line py-6 sm:grid-cols-[6rem_minmax(0,1fr)]"
         >
-          <time dateTime={e.startsAt} className="font-display leading-none text-green-700">
+          <time dateTime={e.startsAt} className="font-display leading-none text-brand">
             <span className="block text-5xl font-bold">
               {formatDate(e.startsAt, locale, { day: "numeric" })}
             </span>

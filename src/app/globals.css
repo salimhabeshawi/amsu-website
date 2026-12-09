@@ -9,12 +9,56 @@
   --color-gold-300: #d6c27f;
   --color-gold-700: #75601f;
   --color-ivory: #f7f6ef;
-  --color-ink: #18201a;
-  --color-muted: #4c584e;
 
-  --font-display: var(--font-alegreya), Georgia, serif;
-  --font-sans: var(--font-alegreya-sans), system-ui, sans-serif;
+  --color-canvas: light-dark(#ffffff, #09140d);
+  --color-surface: light-dark(#f7f6ef, #102016);
+  --color-band: light-dark(#0c2d14, #07110a);
+  --color-ink: light-dark(#18201a, #edf2ea);
+  --color-muted: light-dark(#4c584e, #aab8ac);
+  --color-brand: light-dark(#123c1e, #8dd19d);
+  --color-brand-solid: light-dark(#123c1e, #1e6231);
+  --color-brand-solid-hover: light-dark(#0c2d14, #287a3f);
+  --color-gold-text: light-dark(#75601f, #d6c27f);
+  --color-line: light-dark(#e3e8db, #1d3524);
+
+  --font-display:
+    var(--font-cormorant), var(--font-amiri), var(--font-ethiopic-serif), Georgia, serif;
+  --font-sans:
+    var(--font-jakarta), var(--font-arabic-sans), var(--font-ethiopic-sans), system-ui, sans-serif;
   --font-arabic: var(--font-amiri), serif;
+}
+
+:root {
+  color-scheme: light dark;
+  accent-color: var(--color-brand);
+  scrollbar-color: light-dark(#8a968b, #4c6451) light-dark(#f2f4ef, #0d1a11);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+.theme-when-dark {
+  display: none;
+}
+.theme-when-light {
+  display: inline-flex;
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-when-dark {
+    display: inline-flex;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-when-light {
+    display: none;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-when-dark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-when-light {
+  display: none;
 }
 
 @layer base {
@@ -22,27 +66,37 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-[1.125rem] leading-relaxed text-ink antialiased;
+    @apply bg-canvas font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-bold text-green-700;
+    @apply font-display font-bold text-brand;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
   h1 {
     font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
   }
   h2 {
     font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem);
     line-height: 1.12;
   }
   h3 {
-    font-size: 1.4rem;
-    line-height: 1.25;
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+  html[lang="ar"] h1,
+  html[lang="ar"] h2 {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  html[lang="am"] h1,
+  html[lang="am"] h2 {
+    line-height: 1.22;
+    letter-spacing: 0;
   }
   p {
     text-wrap: pretty;
@@ -75,13 +129,29 @@
     @apply inline-flex min-h-12 items-center justify-center rounded-sm border-2 px-6 font-bold transition-colors;
   }
   .btn-primary {
-    @apply border-green-700 bg-green-700 text-white hover:border-green-900 hover:bg-green-900 active:bg-black;
+    @apply border-brand-solid bg-brand-solid text-white hover:border-brand-solid-hover hover:bg-brand-solid-hover active:bg-black;
   }
   .btn-secondary {
-    @apply border-green-700 text-green-700 hover:bg-green-100 active:bg-green-100;
+    @apply border-brand text-brand hover:bg-line active:bg-line;
   }
   .text-link {
-    @apply font-bold text-green-700 underline decoration-gold-500 decoration-2 underline-offset-[6px] hover:decoration-green-700;
+    @apply font-bold text-brand underline decoration-gold-500 decoration-2 underline-offset-[6px] hover:decoration-brand;
+  }
+  .hero-veil {
+    background: radial-gradient(
+      ellipse 52% 64% at 26% 50%,
+      color-mix(in oklab, var(--color-canvas) 62%, transparent) 0%,
+      color-mix(in oklab, var(--color-canvas) 22%, transparent) 55%,
+      transparent 100%
+    );
+  }
+  :root[dir="rtl"] .hero-veil {
+    background: radial-gradient(
+      ellipse 52% 64% at 74% 50%,
+      color-mix(in oklab, var(--color-canvas) 62%, transparent) 0%,
+      color-mix(in oklab, var(--color-canvas) 22%, transparent) 55%,
+      transparent 100%
+    );
   }
   /* Eight-point star: two overlapping squares. */
   .khatam {
@@ -106,15 +176,18 @@
   }
 }
 
-/* The one page-load moment: the hero star settles into place. Content is visible throughout. */
-@keyframes settle {
+/* Continuous, calm rotation for the hero khatam frame; the inner photo counter-rotates to stay upright. */
+@keyframes hero-spin {
   from {
-    rotate: -22.5deg;
-  }
-  to {
     rotate: 0deg;
   }
+  to {
+    rotate: 360deg;
+  }
 }
-.settle {
-  animation: settle 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.hero-spin {
+  animation: hero-spin 30s linear infinite;
+}
+.hero-spin-reverse {
+  animation: hero-spin 30s linear infinite reverse;
 }

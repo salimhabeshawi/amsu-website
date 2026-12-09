@@ -6,19 +6,18 @@ export const site = {
   name: "AASTU Muslim Students Union",
   shortName: "AMSU",
   university: "Addis Ababa Science and Technology University",
-  // Copied from the logo. Please have a fluent Arabic reader confirm it.
   arabicName: "جمعية طلاب المسلمين في جامعة أديس أبابا للعلوم والتكنولوجيا",
   description:
     "The Muslim students' jama'ah at Addis Ababa Science and Technology University: study circles, academic support, welcome for new students and community service.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   links: {
-    joinForm: "", // Google Form or Telegram link used by the join button
-    telegram: "",
-    instagram: "",
-    youtube: "",
+    telegram: "https://t.me/aastumuslims?direct",
+    masjidMap: "https://maps.app.goo.gl/inPiFLFGSEFgiVxD7",
+    masjidEmbed:
+      "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s8.894590,38.811756!6i16",
   },
+  phone: "+251986164265",
   email: "",
-  meetingPlace: "",
   /** Add a verified verse or hadith with its source. Never fill this from memory. */
   featuredText: { arabic: "", translation: "", source: "" },
 };

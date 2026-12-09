@@ -1,4 +1,4 @@
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Sample } from "@/components/ui/Sample";
 import { formatDate } from "@/lib/format";
@@ -12,12 +12,13 @@ export function NewsList({
   level?: "h2" | "h3";
 }) {
   const locale = useLocale();
-  if (articles.length === 0) return <p className="text-muted">There are no announcements yet.</p>;
+  const t = useTranslations("news");
+  if (articles.length === 0) return <p className="text-muted">{t("empty")}</p>;
   return (
     <ul className="divide-y divide-gold-500/50">
       {articles.map((a) => (
         <li key={a.id} className="group relative py-6 first:pt-0">
-          <p className="flex items-center gap-3 text-base text-gold-700">
+          <p className="flex items-center gap-3 text-base text-gold-text">
             <time dateTime={a.publishedAt}>{formatDate(a.publishedAt, locale)}</time>
             <Sample show={a.isPlaceholder} />
           </p>

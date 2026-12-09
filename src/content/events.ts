@@ -8,7 +8,7 @@ export const events: EventInput[] = [
     isPlaceholder: true,
     title: "Welcome gathering for new students",
     startsAt: "2027-02-12T14:00:00+03:00",
-    location: "Meeting place to be announced",
+    location: "Our Masjid",
     summary:
       "Meet the committee, get a campus orientation and find a study partner from your department.",
     body: [
@@ -54,7 +54,7 @@ export const events: EventInput[] = [
     isPlaceholder: true,
     title: "First semester closing program",
     startsAt: "2026-10-17T14:00:00+03:00",
-    location: "Meeting place to be announced",
+    location: "Our Masjid",
     summary: "Reflections on the semester and handover notes from each sector.",
     body: ["Each sector reported on what it did and what it plans to change."],
     image: "/images/event-welcome.jpg",

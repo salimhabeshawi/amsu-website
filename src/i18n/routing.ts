@@ -1,8 +1,9 @@
 import { defineRouting } from "next-intl/routing";
 
-// To add Amharic or Arabic: add "am" / "ar" here and create src/messages/<locale>.json.
 export const routing = defineRouting({
-  locales: ["en"],
+  locales: ["en", "am", "ar"],
   defaultLocale: "en",
   localePrefix: "as-needed",
 });
+
+export type Locale = (typeof routing.locales)[number];

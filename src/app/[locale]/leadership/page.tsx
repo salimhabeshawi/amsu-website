@@ -1,24 +1,25 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Sample } from "@/components/ui/Sample";
 import { getLeadersByYear } from "@/features/leadership/repository";
 import type { Leader } from "@/features/leadership/schema";
 import { initLocale, pageMeta, type Params } from "@/lib/page";
 
-export const metadata = pageMeta(
-  "Leadership",
-  "AMSU executive committee and sector heads by academic year.",
-  "/leadership",
-);
+export async function generateMetadata({ params }: Params) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "leadership" });
+  return pageMeta(t("metaTitle"), t("metaDescription"), "/leadership");
+}
 
-function Person({ leader }: { leader: Leader }) {
+function Person({ leader, portraitAlt }: { leader: Leader; portraitAlt: string }) {
   return (
     <li>
-      <div className="relative aspect-square bg-green-100">
+      <div className="relative aspect-square bg-line">
         {leader.photo ? (
           <Image
             src={leader.photo}
-            alt={`Portrait of ${leader.name}`}
+            alt={portraitAlt}
             fill
             sizes="(min-width: 768px) 260px, 45vw"
             className="object-cover"
@@ -38,16 +39,17 @@ function Person({ leader }: { leader: Leader }) {
 
 export default async function Leadership({ params }: Params) {
   await initLocale(params);
-  const years = await getLeadersByYear();
+  const [t, nav, years] = await Promise.all([
+    getTranslations("leadership"),
+    getTranslations("nav"),
+    getLeadersByYear(),
+  ]);
   const id = (year: string) => `year-${year.replace("/", "-")}`;
   return (
     <>
-      <PageHeader
-        title="Leadership"
-        lead="The students serving the union, grouped by academic year."
-      />
+      <PageHeader title={t("title")} lead={t("lead")} />
       <div className="wrap section">
-        <nav aria-label="Academic years" className="flex flex-wrap gap-3">
+        <nav aria-label={nav("yearsNav")} className="flex flex-wrap gap-3">
           {years.map(({ year }) => (
             <a key={year} href={`#${id(year)}`} className="btn btn-secondary">
               {year}
@@ -58,13 +60,13 @@ export default async function Leadership({ params }: Params) {
           <section
             key={year}
             id={id(year)}
-            className="mt-14 scroll-mt-24 border-t-2 border-green-700 pt-8"
+            className="mt-14 scroll-mt-24 border-t-2 border-brand pt-8"
           >
             <h2>{year}</h2>
             {(
               [
-                ["executive", "Executive committee"],
-                ["sector", "Sector heads"],
+                ["executive", t("executive")],
+                ["sector", t("sector")],
               ] as const
             ).map(([group, label]) => (
               <div key={group}>
@@ -73,7 +75,11 @@ export default async function Leadership({ params }: Params) {
                   {members
                     .filter((m) => m.group === group)
                     .map((m) => (
-                      <Person key={m.id} leader={m} />
+                      <Person
+                        key={m.id}
+                        leader={m}
+                        portraitAlt={t("portraitAlt", { name: m.name })}
+                      />
                     ))}
                 </ul>
               </div>

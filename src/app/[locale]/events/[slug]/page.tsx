@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Sample } from "@/components/ui/Sample";
 import { getEventBySlug, getEvents } from "@/features/events/repository";
 import { Link } from "@/i18n/navigation";
@@ -9,26 +10,31 @@ import { initLocale, pageMeta, type Params } from "@/lib/page";
 type Props = Params<{ slug: string }>;
 
 export async function generateStaticParams() {
-  return (await getEvents()).map(({ slug }) => ({ slug }));
+  return (await getEvents("en")).map(({ slug }) => ({ slug }));
 }
 export async function generateMetadata({ params }: Props) {
-  const e = await getEventBySlug((await params).slug);
+  const { locale, slug } = await params;
+  const e = await getEventBySlug(slug, locale);
   return e ? pageMeta(e.title, e.summary, `/events/${e.slug}`) : {};
 }
 
 export default async function EventPage({ params }: Props) {
   const locale = await initLocale(params);
-  const e = await getEventBySlug((await params).slug);
+  const [c, t, e] = await Promise.all([
+    getTranslations("common"),
+    getTranslations("events"),
+    getEventBySlug((await params).slug),
+  ]);
   if (!e) notFound();
   return (
     <article className="wrap section max-w-4xl">
       <Link href="/events" className="text-link">
-        All events
+        {c("allEvents")}
       </Link>
       <h1 className="mt-6">{e.title}</h1>
       <dl className="mt-8 grid gap-4 border-y border-gold-500 py-5 sm:grid-cols-2">
         <div>
-          <dt className="text-muted">When</dt>
+          <dt className="text-muted">{t("when")}</dt>
           <dd className="font-bold">
             <time dateTime={e.startsAt}>
               {formatDate(e.startsAt, locale, { dateStyle: "full", timeStyle: "short" })}
@@ -36,7 +42,7 @@ export default async function EventPage({ params }: Props) {
           </dd>
         </div>
         <div>
-          <dt className="text-muted">Where</dt>
+          <dt className="text-muted">{t("where")}</dt>
           <dd className="font-bold">{e.location}</dd>
         </div>
       </dl>

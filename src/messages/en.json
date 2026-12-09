@@ -1,4 +1,11 @@
 {
+  "meta": {
+    "siteName": "AASTU Muslim Students Union",
+    "shortName": "AMSU",
+    "university": "Addis Ababa Science and Technology University",
+    "description": "The Muslim students' jama'ah at Addis Ababa Science and Technology University: study circles, academic support, welcome for new students and community service.",
+    "logoAlt": "Logo of AASTU Muslim Students Union"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -7,19 +14,318 @@
     "news": "News",
     "leadership": "Leadership",
     "resources": "Resources",
-    "join": "Join and contact",
+    "contact": "Contact",
     "menu": "Menu",
     "main": "Main",
-    "skip": "Skip to content"
+    "footer": "Footer",
+    "language": "Language",
+    "skip": "Skip to content",
+    "yearsNav": "Academic years",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
   },
   "common": {
     "sample": "Sample",
-    "join": "Join AMSU",
+    "contact": "Contact us",
     "programs": "See programs",
     "allEvents": "All events",
     "allNews": "All news",
     "photoToAdd": "Photo to be added",
     "toBeAnnounced": "To be announced",
-    "linkSoon": "Link coming soon"
+    "linkSoon": "Link coming soon",
+    "ourMasjid": "Our Masjid",
+    "viewOnMaps": "View on Google Maps",
+    "telegram": "Telegram",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "home": {
+    "heroSubtitle": "A home for Muslim students at AASTU, where we learn the deen, help each other study and serve those around us.",
+    "heroImageAlt": "Placeholder for a photo of students on campus",
+    "aboutHeading": "Students looking after students",
+    "aboutBody": "AMSU is the Muslim students' jama'ah at Addis Ababa Science and Technology University. It is run by students, for the years when many of us are far from home and carrying a heavy course load.",
+    "aboutLink": "Read about the union",
+    "whatWeDo": "What we do",
+    "comingUp": "Coming up",
+    "emptyEvents": "No upcoming events yet. Check back soon, or see past events.",
+    "announcements": "Announcements",
+    "galleryLabel": "Life in the jama'ah",
+    "galleryAlts": [
+      "Placeholder for a photo of a Qur'an circle",
+      "Placeholder for a photo of books and notes",
+      "Placeholder for a photo of community service"
+    ],
+    "howToJoin": "How to join",
+    "step1Title": "Reach out",
+    "step1Prefix": "Reach out through our contact channels, or find us at",
+    "step2Title": "Meet your contact",
+    "step2Text": "A senior student helps you find your way and answers questions.",
+    "step3Title": "Pick where to take part",
+    "step3Text": "Join a circle, a tutorial group or a volunteer sector."
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "The story, mission, values and structure of AMSU.",
+    "title": "About the union",
+    "lead": "Who AMSU is, what we aim for and how we are organised.",
+    "storyHeading": "Our story",
+    "story1": "Sample text. AASTU Muslim Students Union began with students who wanted to pray together, study together and make the first year easier for those who came after them.",
+    "story2": "Today the work is organised into programs and sectors, handed from one academic year to the next.",
+    "missionHeading": "Mission",
+    "missionBody": "Sample text. To help Muslim students grow in knowledge and character while succeeding in their studies.",
+    "visionHeading": "Vision",
+    "visionBody": "Sample text. Graduates who are firm in their faith, capable in their professions and useful to their communities.",
+    "imageAlt": "Placeholder for a photo of a study circle",
+    "valuesHeading": "What we hold to",
+    "values": [
+      {
+        "name": "Sincerity",
+        "text": "We do the work for the sake of Allah, not for position."
+      },
+      {
+        "name": "Brotherhood and sisterhood",
+        "text": "No one should go through university alone."
+      },
+      {
+        "name": "Excellence in study",
+        "text": "Doing well in class is part of our responsibility."
+      },
+      {
+        "name": "Service",
+        "text": "What we learn should benefit people around us."
+      }
+    ],
+    "structureHeading": "How we are organised",
+    "structure": [
+      {
+        "name": "General members",
+        "text": "Every Muslim student who takes part."
+      },
+      {
+        "name": "Executive committee",
+        "text": "President, vice president, secretary and finance officer, who coordinate the union."
+      },
+      {
+        "name": "Sectors",
+        "text": "Teams for da'wah and education, academic support, charity and sisters' affairs, each with a head."
+      }
+    ],
+    "featuredPlaceholder": "Space for a verse or hadith chosen by the union, with its source."
+  },
+  "programs": {
+    "metaTitle": "Programs",
+    "metaDescription": "Qur'an circles, study halaqas, tutorials, new student welcome, service and Ramadan activities.",
+    "title": "Programs",
+    "lead": "Ways to learn, get help and take part during the academic year.",
+    "ctaPrompt": "Want to take part?",
+    "ctaLink": "Contact us",
+    "items": {
+      "quran-circles": {
+        "title": "Qur'an circles",
+        "summary": "Small groups for reading, tajwid and memorisation, arranged by level.",
+        "detail": "A circle meets with a student lead who listens to each member read. Beginners are welcome.",
+        "rhythm": "Weekly"
+      },
+      "study-halaqas": {
+        "title": "Study halaqas",
+        "summary": "Guided study of Islamic basics, character and student life.",
+        "detail": "Each series follows a short reading list agreed in advance, with time for questions.",
+        "rhythm": "Weekly"
+      },
+      "academic-support": {
+        "title": "Academic support and tutorials",
+        "summary": "Senior students help with courses, exams and projects.",
+        "detail": "Tutorials are organised by department, with extra sessions before mid and final exams.",
+        "rhythm": "Through the semester"
+      },
+      "new-student-welcome": {
+        "title": "New student welcome",
+        "summary": "Orientation, a guide through campus and a senior contact for each newcomer.",
+        "detail": "We help with the first weeks: where things are, where to pray and whom to ask.",
+        "rhythm": "Start of the year"
+      },
+      "charity-and-service": {
+        "title": "Charity and community service",
+        "summary": "Collecting for students in need and serving neighbours around campus.",
+        "detail": "Support is handled discreetly by the charity sector.",
+        "rhythm": "Each semester"
+      },
+      "ramadan": {
+        "title": "Ramadan activities",
+        "summary": "Shared iftar, reminders and support for students fasting away from home.",
+        "detail": "Volunteers plan meals and schedules before the month begins.",
+        "rhythm": "During Ramadan"
+      }
+    }
+  },
+  "events": {
+    "metaTitle": "Events",
+    "metaDescription": "Upcoming and past AMSU events.",
+    "title": "Events",
+    "lead": "Gatherings, tutorials and service days. Times are in East Africa Time.",
+    "upcoming": "Upcoming",
+    "emptyUpcoming": "No upcoming events yet. Check back soon.",
+    "past": "Past",
+    "emptyPast": "Past events will appear here.",
+    "when": "When",
+    "where": "Where",
+    "items": {
+      "new-student-welcome": {
+        "title": "Welcome gathering for new students",
+        "location": "Our Masjid",
+        "summary": "Meet the committee, get a campus orientation and find a study partner from your department.",
+        "body": [
+          "Bring your questions about campus life, prayer arrangements and registration.",
+          "Senior students will be grouped by department so you can meet someone who has taken your courses."
+        ],
+        "imageAlt": "Placeholder for a photo of the welcome gathering"
+      },
+      "mid-semester-tutorials": {
+        "title": "Mid-semester tutorial weekend: mathematics, physics and programming",
+        "location": "Room to be announced",
+        "summary": "Senior students walk through past exam topics in small groups.",
+        "body": [
+          "Sessions run by course, with time for individual questions.",
+          "Bring your lecture notes and the problems you found hardest."
+        ],
+        "imageAlt": "Placeholder for a photo of a tutorial session"
+      },
+      "community-service-day": {
+        "title": "Community service day",
+        "location": "Gathering point to be announced",
+        "summary": "A morning of cleaning and collecting supplies for neighbours near campus.",
+        "body": [
+          "Wear clothes you can work in.",
+          "The charity sector will share what to bring a week before."
+        ],
+        "imageAlt": "Placeholder for a photo of community service"
+      },
+      "first-semester-closing": {
+        "title": "First semester closing program",
+        "location": "Our Masjid",
+        "summary": "Reflections on the semester and handover notes from each sector.",
+        "body": ["Each sector reported on what it did and what it plans to change."],
+        "imageAlt": "Placeholder for a photo of the closing program"
+      }
+    }
+  },
+  "news": {
+    "metaTitle": "News",
+    "metaDescription": "Announcements from AMSU.",
+    "title": "News",
+    "lead": "Announcements from the committee and sectors.",
+    "empty": "There are no announcements yet.",
+    "items": {
+      "quran-circle-registration": {
+        "title": "Registration for Qur'an circles is open",
+        "summary": "Groups are arranged by level and by the times that suit your class schedule.",
+        "body": [
+          "Whether you are starting with the letters or revising what you have memorised, there is a group for you.",
+          "To register, reach out through the Contact page and mention your preferred time."
+        ]
+      },
+      "call-for-tutors": {
+        "title": "Call for volunteer tutors",
+        "summary": "If you did well in a first or second year course, one hour a week can help someone a lot.",
+        "body": [
+          "Tell the academic sector which course you can help with and when you are free.",
+          "No teaching experience is needed."
+        ]
+      },
+      "new-website": {
+        "title": "AMSU now has a website",
+        "summary": "Programs, events and announcements are now in one place.",
+        "body": ["Tell us what is missing or wrong so we can improve it."]
+      }
+    }
+  },
+  "leadership": {
+    "metaTitle": "Leadership",
+    "metaDescription": "AMSU executive committee and sector heads by academic year.",
+    "title": "Leadership",
+    "lead": "The students serving the union, grouped by academic year.",
+    "executive": "Executive committee",
+    "sector": "Sector heads",
+    "portraitAlt": "Portrait of {name}",
+    "placeholderName": "Name to be added",
+    "roles": {
+      "President": "President",
+      "Vice president": "Vice president",
+      "Secretary": "Secretary",
+      "Finance officer": "Finance officer",
+      "Da'wah and education sector": "Da'wah and education sector",
+      "Academic support sector": "Academic support sector",
+      "Charity sector": "Charity sector",
+      "Sisters' affairs sector": "Sisters' affairs sector"
+    }
+  },
+  "resources": {
+    "metaTitle": "Resources",
+    "metaDescription": "Guides, timetables and useful links for AMSU members.",
+    "title": "Resources",
+    "lead": "Guides, timetables and links. Check the file type before downloading on mobile data.",
+    "pdfDownload": "PDF download",
+    "externalLink": "Opens another website",
+    "items": {
+      "new-student-guide": {
+        "title": "New student guide",
+        "description": "Where to go and whom to ask in your first weeks.",
+        "category": "For new students"
+      },
+      "tutorial-timetable": {
+        "title": "Tutorial timetable",
+        "description": "Courses, times and rooms for this semester.",
+        "category": "Academics"
+      },
+      "study-reading-list": {
+        "title": "Study circle reading list",
+        "description": "Texts used in the current halaqa series.",
+        "category": "Study circles"
+      },
+      "university-website": {
+        "title": "University website",
+        "description": "Official AASTU website.",
+        "category": "Academics"
+      }
+    }
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "How to reach AMSU on campus and online.",
+    "title": "Contact",
+    "lead": "How to reach the union on campus and online.",
+    "directHeading": "Direct contact",
+    "onlineHeading": "Online",
+    "onlineText": "Message the union or follow announcements on Telegram.",
+    "mapTitle": "Map of Our Masjid at AASTU",
+    "faqHeading": "Common questions",
+    "faq": [
+      {
+        "q": "Who can join?",
+        "a": "Any Muslim student at AASTU, in any year or department."
+      },
+      {
+        "q": "Is there a fee?",
+        "a": "To be confirmed by the committee."
+      },
+      {
+        "q": "I am new to practising. Can I still come?",
+        "a": "Yes. Many circles start from the basics, and questions are welcome."
+      },
+      {
+        "q": "How much time do I need to give?",
+        "a": "As much as you can. Attending one program is a good start, and volunteering is optional."
+      },
+      {
+        "q": "Can sisters join?",
+        "a": "Yes. There is a sisters' affairs sector to contact."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address may be mistyped, or the page has moved.",
+    "homeButton": "Go to home page",
+    "eventsButton": "See events"
   }
 }

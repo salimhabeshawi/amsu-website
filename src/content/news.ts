@@ -11,7 +11,7 @@ export const articles: ArticleInput[] = [
     summary: "Groups are arranged by level and by the times that suit your class schedule.",
     body: [
       "Whether you are starting with the letters or revising what you have memorised, there is a group for you.",
-      "To register, follow the steps on the Join page and mention your preferred time.",
+      "To register, reach out through the Contact page and mention your preferred time.",
     ],
   },
   {
